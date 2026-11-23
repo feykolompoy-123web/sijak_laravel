@@ -1,8 +1,10 @@
+
 <?php
 
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use App\Http\Middleware\EnsureUserHasRole;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -11,11 +13,25 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        // Pengguna yang belum login diarahkan ke halaman login admin.
-        $middleware->redirectGuestsTo(fn () => route('login'));
 
-        // Pengguna yang sudah login tidak perlu melihat halaman login lagi.
-        $middleware->redirectUsersTo(fn () => route('admin.dashboard'));
+        $middleware->alias([
+            'role' => EnsureUserHasRole::class,
+        ]);
+
+        $middleware->redirectGuestsTo(
+            fn () => route('login')
+        );
+
+        $middleware->redirectUsersTo(function () {
+            $user = auth()->user();
+
+            if ($user && $user->role === 'admin') {
+                return route('admin.dashboard');
+            }
+
+            return route('beranda');
+        });
+
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //

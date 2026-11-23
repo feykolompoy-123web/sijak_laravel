@@ -18,31 +18,50 @@ class LoginController extends Controller
         $data = $request->validate([
             'username' => ['required', 'string'],
             'password' => ['required', 'string'],
+            'role' => ['required', 'in:pegawai,admin'],
         ], [
             'username.required' => 'Username wajib diisi.',
             'password.required' => 'Password wajib diisi.',
+            'role.required' => 'Silakan pilih jenis akun.',
         ]);
 
-        // Boleh memakai username atau email.
-        $kolom = str_contains($data['username'], '@') ? 'email' : 'username';
+        $kolom = str_contains($data['username'], '@')
+            ? 'email'
+            : 'username';
 
-        if (Auth::attempt([$kolom => $data['username'], 'password' => $data['password']], $request->boolean('ingat'))) {
+        $credentials = [
+            $kolom => $data['username'],
+            'password' => $data['password'],
+            'role' => $data['role'],
+        ];
+
+        if (Auth::attempt($credentials, $request->boolean('ingat'))) {
+
             $request->session()->regenerate();
 
-            return redirect()->intended(route('admin.dashboard'));
+            if (auth()->user()->role === 'admin') {
+                return redirect()->route('admin.dashboard');
+            }
+
+            return redirect()->route('beranda');
         }
 
         return back()
-            ->withErrors(['username' => 'Username atau password salah.'])
-            ->onlyInput('username');
+            ->withErrors([
+                'username' => 'Username, password, atau jenis akun tidak sesuai.'
+            ])
+            ->onlyInput('username', 'role');
     }
 
     public function keluar(Request $request)
     {
         Auth::logout();
+
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login')->with('status', 'Anda telah keluar dari sistem.');
+        return redirect()
+            ->route('beranda')
+            ->with('status', 'Anda telah keluar dari sistem.');
     }
 }

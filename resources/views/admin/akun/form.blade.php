@@ -24,6 +24,27 @@
                 <input type="email" name="email" value="{{ old('email', $u->email) }}" maxlength="150" class="@error('email') bad @enderror">
                 @error('email')<p class="a-err">{{ $message }}</p>@enderror
             </label>
+
+<label>Jenis Akun
+
+<select name="role" required>
+    <option value="pegawai"
+        {{ old('role', $u->role ?? 'pegawai') == 'pegawai' ? 'selected' : '' }}>
+        Pegawai
+    </option>
+
+    <option value="admin"
+        {{ old('role', $u->role ?? 'pegawai') == 'admin' ? 'selected' : '' }}>
+        Admin
+    </option>
+</select>
+
+@error('role')
+    <p class="a-err">{{ $message }}</p>
+@enderror
+
+</label>
+
             <label>Password @unless ($baru)<small>(kosongkan jika tidak diubah)</small>@endunless
                 <input type="password" name="password" autocomplete="new-password" class="@error('password') bad @enderror" @if ($baru) required @endif>
                 <small>Minimal 8 karakter.</small>

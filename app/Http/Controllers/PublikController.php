@@ -11,19 +11,51 @@ use Illuminate\Http\Request;
 /** Halaman publik: beranda, jadwal, kalender, detail kegiatan, dokumentasi. */
 class PublikController extends Controller
 {
-    public function beranda()
-    {
-        $hariIni = now()->toDateString();
-        $dasar = fn () => Kegiatan::publik()->with(['kategori', 'lokasi'])->urut();
-
+    
+public function beranda()
+{
+    // Pengunjung yang belum login hanya melihat halaman depan.
+    if (!auth()->check()) {
         return view('publik.beranda', [
-            'terdekat' => $dasar()->where('tanggal', '>=', $hariIni)
-                ->whereIn('status', ['Terjadwal', 'Sedang Berlangsung'])->take(3)->get(),
-            'hariIni' => $dasar()->where('tanggal', $hariIni)->get(),
-            'mendatang' => $dasar()->where('tanggal', '>', $hariIni)->where('status', 'Terjadwal')->take(4)->get(),
-            'terbaru' => Kegiatan::publik()->with(['kategori', 'lokasi'])->latest('id')->take(5)->get(),
+            'terdekat' => collect(),
+            'hariIni' => collect(),
+            'mendatang' => collect(),
+            'terbaru' => collect(),
         ]);
     }
+
+    // Pegawai dan admin yang sudah login dapat melihat agenda.
+    $hariIni = now()->toDateString();
+
+    $dasar = fn () => Kegiatan::publik()
+        ->with(['kategori', 'lokasi'])
+        ->urut();
+
+    return view('publik.beranda', [
+        'terdekat' => $dasar()
+            ->where('tanggal', '>=', $hariIni)
+            ->whereIn('status', ['Terjadwal', 'Sedang Berlangsung'])
+            ->take(3)
+            ->get(),
+
+        'hariIni' => $dasar()
+            ->where('tanggal', $hariIni)
+            ->get(),
+
+        'mendatang' => $dasar()
+            ->where('tanggal', '>', $hariIni)
+            ->where('status', 'Terjadwal')
+            ->take(4)
+            ->get(),
+
+        'terbaru' => Kegiatan::publik()
+            ->with(['kategori', 'lokasi'])
+            ->latest('id')
+            ->take(5)
+            ->get(),
+    ]);
+}
+
 
     public function jadwal(Request $request)
     {
