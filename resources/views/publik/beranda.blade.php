@@ -34,15 +34,55 @@
             {{-- Tombol tetap terlihat sebelum dan sesudah login --}}
             <div class="acts2">
 
-                <a class="btn cu"
-                   href="{{ auth()->check() ? route('jadwal') : route('login') }}">
-                    Jelajahi Jadwal
-                </a>
+            <a class="btn cu"
+   href="{{ auth()->check() ? route('jadwal') : route('login') }}">
 
-                <a class="btn ol"
-                   href="{{ auth()->check() ? route('kalender') : route('login') }}">
-                    Lihat Kalender
-                </a>
+    <svg xmlns="http://www.w3.org/2000/svg"
+         width="18"
+         height="18"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="2"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         style="flex-shrink: 0;">
+
+        <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+        <line x1="16" y1="3" x2="16" y2="7"></line>
+        <line x1="8" y1="3" x2="8" y2="7"></line>
+        <line x1="3" y1="11" x2="21" y2="11"></line>
+
+    </svg>
+
+    Jelajahi Jadwal
+    <span>→</span>
+</a>
+
+<a class="btn ol"
+   href="{{ auth()->check() ? route('kalender') : route('login') }}">
+
+    <svg xmlns="http://www.w3.org/2000/svg"
+         width="18"
+         height="18"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="2"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         style="flex-shrink: 0;">
+
+        <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+        <line x1="16" y1="3" x2="16" y2="7"></line>
+        <line x1="8" y1="3" x2="8" y2="7"></line>
+        <line x1="3" y1="11" x2="21" y2="11"></line>
+
+    </svg>
+
+    Lihat Kalender
+    <span>→</span>
+</a>
 
             </div>
 

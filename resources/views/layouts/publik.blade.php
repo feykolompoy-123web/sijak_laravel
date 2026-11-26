@@ -8,7 +8,7 @@
     <title>@yield('judul', 'Beranda') - SIJAK Command Center Tomohon</title>
 
     <meta name="description" content="Sistem Informasi Jadwal dan Agenda Kegiatan Command Center Tomohon - Dinas Komunikasi dan Informatika Kota Tomohon.">
-
+ 
     <link rel="icon" href="{{ asset('favicon.ico') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
 </head>
@@ -82,10 +82,6 @@
 
                     @else
 
-                        <a class="btn pri" href="{{ route('beranda') }}">
-                            Beranda Pegawai
-                        </a>
-
                     @endif
 
                     {{-- TOMBOL KELUAR --}}
@@ -100,7 +96,7 @@
                 @else
 
                     <a class="btn pri" href="{{ route('login') }}">
-                        Login Admin
+                        Login
                     </a>
 
                 @endauth

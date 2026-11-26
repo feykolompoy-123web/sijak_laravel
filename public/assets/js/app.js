@@ -1,9 +1,15 @@
-/* SIJAK Command Center Tomohon - interaksi ringan. Semua data dikelola server (Laravel + MySQL). */
+
+/* SIJAK Command Center Tomohon
+   Interaksi ringan. Semua data dikelola server (Laravel + MySQL).
+*/
+
 document.addEventListener('DOMContentLoaded', function () {
     'use strict';
 
-    
-    // Tampilkan / sembunyikan password pada halaman login.
+    // =====================================================
+    // TAMPILKAN / SEMBUNYIKAN PASSWORD
+    // =====================================================
+
     var tg = document.getElementById('tg');
     var pw = document.getElementById('p');
     var eye = document.getElementById('password-eye');
@@ -43,37 +49,80 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // Konfirmasi sebelum menghapus: <form data-konfirmasi="Pesan...">
+
+    // =====================================================
+    // KONFIRMASI SEBELUM MENGHAPUS DATA
+    // Form: data-konfirmasi="Pesan..."
+    // =====================================================
+
     document.querySelectorAll('form[data-konfirmasi]').forEach(function (f) {
         f.addEventListener('submit', function (e) {
-            if (!window.confirm(f.getAttribute('data-konfirmasi'))) { e.preventDefault(); }
+            if (!window.confirm(f.getAttribute('data-konfirmasi'))) {
+                e.preventDefault();
+            }
         });
     });
 
-    // Cegah klik ganda saat formulir dikirim.
+
+    // =====================================================
+    // CEGAH KLIK GANDA SAAT FORM DIKIRIM
+    // =====================================================
+
     document.querySelectorAll('form').forEach(function (f) {
         f.addEventListener('submit', function (e) {
-            if (e.defaultPrevented) { return; }
-            var b = f.querySelector('button[type="submit"], button:not([type])');
-            if (b && f.hasAttribute('data-sekali')) { setTimeout(function () { b.disabled = true; }, 0); }
+            if (e.defaultPrevented) {
+                return;
+            }
+
+            var b = f.querySelector(
+                'button[type="submit"], button:not([type])'
+            );
+
+            if (b && f.hasAttribute('data-sekali')) {
+                setTimeout(function () {
+                    b.disabled = true;
+                }, 0);
+            }
         });
     });
 
-    // Pesan sukses/galat hilang otomatis.
-    var toasts = document.getElementById('toasts');
-    if (toasts) { setTimeout(function () { toasts.remove(); }, 4500); }
 
-    // Pratinjau berkas yang dipilih (formulir dokumentasi).
-    var berkas = document.getElementById('berkas'), pv = document.getElementById('pratinjau');
+    // =====================================================
+    // PESAN SUKSES / GALAT HILANG OTOMATIS
+    // =====================================================
+
+    var toasts = document.getElementById('toasts');
+
+    if (toasts) {
+        setTimeout(function () {
+            toasts.remove();
+        }, 4500);
+    }
+
+
+    // =====================================================
+    // PRATINJAU BERKAS DOKUMENTASI
+    // =====================================================
+
+    var berkas = document.getElementById('berkas');
+    var pv = document.getElementById('pratinjau');
+
     if (berkas && pv) {
         berkas.addEventListener('change', function () {
             var f = berkas.files[0];
+
             pv.innerHTML = '';
-            if (!f) { return; }
+
+            if (!f) {
+                return;
+            }
+
             if (f.type.indexOf('image/') === 0) {
                 var img = document.createElement('img');
+
                 img.alt = 'Pratinjau';
                 img.src = URL.createObjectURL(f);
+
                 pv.appendChild(img);
             } else {
                 pv.textContent = f.name;
@@ -81,13 +130,22 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // Tombol cetak: <button data-cetak>
+
+    // =====================================================
+    // TOMBOL CETAK
+    // =====================================================
+
     document.querySelectorAll('[data-cetak]').forEach(function (b) {
-        b.addEventListener('click', function () { window.print(); });
+        b.addEventListener('click', function () {
+            window.print();
+        });
     });
-});
- 
-    // Efek sticky navbar SIJAK saat halaman di-scroll.
+
+
+    // =====================================================
+    // EFEK STICKY NAVBAR SIJAK
+    // =====================================================
+
     var navbar = document.querySelector('[data-sticky-nav]');
 
     if (navbar) {
@@ -103,44 +161,50 @@ document.addEventListener('DOMContentLoaded', function () {
             passive: true
         });
 
-        // Periksa posisi scroll saat halaman pertama kali dibuka.
+        // Periksa posisi scroll saat halaman pertama dibuka.
         updateNavbar();
-
-        // Pengatur ukuran teks pada Hero
-var hero = document.querySelector('.hero');
-var tombolKecil = document.getElementById('font-down');
-var tombolNormal = document.getElementById('font-reset');
-var tombolBesar = document.getElementById('font-up');
-
-if (hero && tombolKecil && tombolNormal && tombolBesar) {
-    var ukuranTeks = 17;
-
-    function aturUkuranTeks() {
-        var judul = hero.querySelector('.ht h1');
-        var paragraf = hero.querySelector('.ht p');
-
-        if (judul) {
-            judul.style.fontSize = (ukuranTeks * 2.2) + 'px';
-        }
-
-        if (paragraf) {
-            paragraf.style.fontSize = ukuranTeks + 'px';
-        }
     }
 
-    tombolKecil.addEventListener('click', function () {
-        ukuranTeks = Math.max(13, ukuranTeks - 1);
-        aturUkuranTeks();
-    });
 
-    tombolNormal.addEventListener('click', function () {
-        ukuranTeks = 17;
-        aturUkuranTeks();
-    });
+    // =====================================================
+    // PENGATUR UKURAN TEKS HERO
+    // =====================================================
 
-    tombolBesar.addEventListener('click', function () {
-        ukuranTeks = Math.min(24, ukuranTeks + 1);
-        aturUkuranTeks();
-    });
-}
+    var hero = document.querySelector('.hero');
+    var tombolKecil = document.getElementById('font-down');
+    var tombolNormal = document.getElementById('font-reset');
+    var tombolBesar = document.getElementById('font-up');
+
+    if (hero && tombolKecil && tombolNormal && tombolBesar) {
+        var ukuranTeks = 17;
+
+        function aturUkuranTeks() {
+            var judul = hero.querySelector('.ht h1');
+            var paragraf = hero.querySelector('.ht p');
+
+            if (judul) {
+                judul.style.fontSize = (ukuranTeks * 2.2) + 'px';
+            }
+
+            if (paragraf) {
+                paragraf.style.fontSize = ukuranTeks + 'px';
+            }
+        }
+
+        tombolKecil.addEventListener('click', function () {
+            ukuranTeks = Math.max(13, ukuranTeks - 1);
+            aturUkuranTeks();
+        });
+
+        tombolNormal.addEventListener('click', function () {
+            ukuranTeks = 17;
+            aturUkuranTeks();
+        });
+
+        tombolBesar.addEventListener('click', function () {
+            ukuranTeks = Math.min(24, ukuranTeks + 1);
+            aturUkuranTeks();
+        });
     }
+
+});
